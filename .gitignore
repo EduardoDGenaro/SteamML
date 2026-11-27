@@ -1,0 +1,25 @@
+# Virtual environments and Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Local tooling artifacts
+.impeccable/
+
+# Large external datasets and generated model artifacts (keep data/reviewed_content.csv)
+data/steam.csv
+data/steam_description_data.csv
+data/steamspy_tag_data.csv
+data/steam_minilm.npz
+data/.minilm-model/
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102321">
+  <title>SteamML — Descubra seu próximo jogo</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#principal">Ir para o conteúdo</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="/">
+        <svg width="27" height="27" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M4 11 14 5l10 6-10 6L4 11Zm0 5 10 6 10-6M9 8l10 6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        SteamML
+      </a>
+      <nav aria-label="Seções de recomendação">
+        <a href="#semelhantes">Jogos semelhantes</a>
+        <a href="#genero">Gênero</a>
+        <a href="#descobertas">Jogos não conhecidos</a>
+      </nav>
+    </div>
+  </header>
+  <main id="principal">
+    <div class="intro">
+      <div class="shell intro-inner">
+        <div class="intro-copy">
+          <h1>Descubra seu<br>próximo jogo.</h1>
+          <p class="lead">Escolha um jogo de que você gosta para explorar títulos semelhantes no catálogo Steam.</p>
+          <form id="search-form" role="search">
+            <label for="query">Buscar jogo de referência</label>
+            <div class="search-box">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.7"/>
+                <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+              <input id="query" type="search" placeholder="Ex. Portal 2" maxlength="120" autocomplete="off"
+                     role="combobox" aria-autocomplete="list" aria-controls="matches" aria-expanded="false">
+              <button type="submit">Buscar</button>
+            </div>
+            <div id="suggestions" class="suggestions" hidden>
+              <div id="matches" role="listbox" aria-label="Jogos encontrados"></div>
+              <p id="search-message" hidden></p>
+            </div>
+          </form>
+          <p id="status" class="status" role="status"></p>
+        </div>
+        <aside id="reference" aria-label="Jogo de referência" aria-busy="true">
+          <div class="reference-placeholder"></div>
+        </aside>
+      </div>
+    </div>
+    <div class="shell results" id="results" aria-busy="true">
+      <section id="semelhantes" aria-labelledby="similar-heading">
+        <h2 id="similar-heading">Jogos semelhantes</h2>
+        <p class="section-note">Ordenados por afinidade de mecânicas, tema e atmosfera, usando tags da SteamSpy e descrições.</p>
+        <div id="similar-grid" class="cards"></div>
+      </section>
+      <section id="genero" aria-labelledby="genre-heading">
+        <h2 id="genre-heading">Gênero</h2>
+        <p id="genre-note" class="section-note">A lista considera todos os gêneros do jogo escolhido.</p>
+        <div id="genre-grid" class="cards"></div>
+      </section>
+      <section id="descobertas" aria-labelledby="niche-heading">
+        <h2 id="niche-heading">Jogos não conhecidos</h2>
+        <p class="section-note" id="niche-note">Jogos de nicho com poucas avaliações no catálogo.</p>
+        <div id="niche-grid" class="cards"></div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="shell">SteamML <span>•</span> Capas da Steam</div></footer>
+</body>
+</html>
